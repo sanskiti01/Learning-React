@@ -9,8 +9,54 @@ function Counter(){
       <button onClick={()=> setCount(count+1)}>
         increase
       </button>
+
+      <button onClick={()=> setCount(count-1)}>
+        decrease
+      </button>
     </div>
   ) 
 }
 
-export default Counter;
+function Form(){
+  const[text,setText] = useState('');
+  return (
+    <div>
+      <input 
+      type = "text"
+      value = {text}
+      onChange = {(e) => setText(e.target.value)}
+      placeholder="type somthing"
+      />
+      <p>you type: {text}</p>
+    </div>
+  )
+}
+
+function App() {
+  return (
+    <div>
+      <Counter />
+
+      <hr />
+
+      <Form />
+
+      <hr />
+
+      <input
+        placeholder="Click me"
+        onFocus={() =>
+          alert("Input Focused")
+        }
+        onBlur={() =>
+          alert("Input Left")
+        }
+      />
+    </div>
+  );
+}
+
+export default App;
+
+//export default Counter;
+//export default App
